@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CipherMint | Secure Password Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <svg class="mint-logo" viewBox="0 0 64 64">
+            <defs>
+                <linearGradient id="mintGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#5eead4"/>
+                    <stop offset="100%" stop-color="#0d9488"/>
+                </linearGradient>
+            </defs>
+
+            <path fill="url(#mintGradient)"
+                d="M32 60C20 52 10 40 10 28C10 16 20 8 32 8C44 8 54 16 54 28C54 40 44 52 32 60Z"/>
+
+            <path d="M32 12V56" stroke="white" stroke-width="2"/>
+            <path d="M32 24C26 22 22 20 18 18" stroke="white" stroke-width="1.5"/>
+            <path d="M32 24C38 22 42 20 46 18" stroke="white" stroke-width="1.5"/>
+        </svg>
+        <h1>CipherMint</h1>
+    </div>
+</header>
+
+<section class="hero">
+    <h2>Secure Password Generator & Vault</h2>
+    <p>Create strong passwords and organize them safely.</p>
+</section>
+
+<section class="generator">
+
+    <div class="password-display">
+        <input type="text" id="password" readonly>
+        <button onclick="copyPassword()">Copy</button>
+    </div>
+
+    <label>Password Length: <span id="lengthValue">12</span></label>
+    <input type="range" min="6" max="100" value="12" id="length">
+
+    <div class="checkbox-group">
+        <label><input type="checkbox" id="uppercase" checked> Uppercase</label>
+        <label><input type="checkbox" id="numbers" checked> Numbers</label>
+        <label><input type="checkbox" id="symbols" checked> Symbols</label>
+    </div>
+
+    <div class="strength-bar">
+        <div class="strength-fill" id="strengthFill"></div>
+    </div>
+    <p id="strengthText">Strength: Weak</p>
+
+    <input type="text" id="nickname" placeholder="Enter nickname (e.g., Facebook)">
+
+    <div class="action-buttons">
+        <button class="generate" onclick="generatePassword()">Generate</button>
+        <button class="vault" onclick="savePassword()">Save to Vault</button>
+        <button class="download" onclick="downloadVault()">Download Vault (.txt)</button>
+    </div>
+
+</section>
+
+<section class="vault-section">
+    <h3>Saved Vault</h3>
+    <ul id="vaultList"></ul>
+</section>
+
+<footer>
+    © 2026 CipherMint | Secure. Modern. Mint.
+</footer>
+
+<script src="logic.js"></script>
+</body>
+</html>
